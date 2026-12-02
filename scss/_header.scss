@@ -184,7 +184,16 @@
       100% 100%,
       0 100%
     );
+
+    .item-icon {
+      order: 1;
+      margin-left: auto;
+    }
   }
+
+  // keep labels where they sat when the icon was on the left
+  &--phase { padding-left: 15px + 27px + 10px; }
+  &--aircraft { padding-left: 15px + 23px + 10px; }
 }
 
 .info-group--callsign .info-tag { animation-delay: 0s; }
