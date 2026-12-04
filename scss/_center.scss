@@ -67,9 +67,9 @@
       );
 
     transition:
-      stroke-dashoffset
-      650ms
-      cubic-bezier(.22, 1, .36, 1);
+      stroke-dashoffset 650ms cubic-bezier(.22, 1, .36, 1),
+      stroke 400ms ease,
+      filter 400ms ease;
   }
 
   &-endpoint {
@@ -82,6 +82,32 @@
       drop-shadow(
         0 0 4px rgb(0 159 227 / 75%)
       );
+
+    transition:
+      fill 400ms ease,
+      stroke 400ms ease,
+      filter 400ms ease;
+  }
+
+  &.is-complete {
+    .progress-value {
+      stroke: $green;
+
+      filter:
+        drop-shadow(
+          0 0 3px rgb(76 175 80 / 65%)
+        );
+    }
+
+    .progress-endpoint {
+      fill: $green;
+      stroke: $green;
+
+      filter:
+        drop-shadow(
+          0 0 4px rgb(76 175 80 / 75%)
+        );
+    }
   }
 
   &-percent {

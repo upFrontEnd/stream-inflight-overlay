@@ -17,7 +17,7 @@
       ></circle>
     </svg>
 
-    <svg class="progress" viewBox="0 0 276 110" aria-hidden="true">
+    <svg class="progress" :class="{ 'is-complete': isComplete }" viewBox="0 0 276 110" aria-hidden="true">
       <path class="progress-track" d="M61 34 Q80 17 111 10"></path>
       <path class="progress-track" d="M165 10 Q196 17 215 34"></path>
       <path
@@ -59,6 +59,8 @@ const rightDashOffset = computed(() => {
   const v = Math.min(100, Math.max(0, flightProgress.value));
   return 100 - Math.max(0, (v - 50) / 50) * 100;
 });
+
+const isComplete = computed(() => flightProgress.value >= 100);
 
 const progressDisplay = computed(() =>
   String(Math.round(Math.min(100, Math.max(0, flightProgress.value)))),
